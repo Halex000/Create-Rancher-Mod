@@ -26,8 +26,8 @@ import com.halex.createrancher.content.grill.CauldronGrillBlock;
 import com.halex.createrancher.content.manure.DungBlock;
 import com.halex.createrancher.content.manure.ManureBlock;
 import com.halex.createrancher.content.manure.ManureFarmlandBlock;
-import com.halex.createrancher.content.auger.AugerBlock;
-import com.halex.createrancher.content.auger.AugerItem;
+import com.halex.createrancher.content.screwconveyor.ScrewConveyorBlock;
+import com.halex.createrancher.content.screwconveyor.ScrewConveyorItem;
 import com.halex.createrancher.content.wood.StainedWood;
 import com.halex.createrancher.content.wood.StrippableLogBlock;
 import com.simibubi.create.foundation.data.CreateRegistrate;
@@ -75,7 +75,7 @@ public class BlockRegistry {
             .loot(NonNullBiConsumer.noop())
             .setData(ProviderType.LANG, NonNullBiConsumer.noop())
             .onRegister(block -> BlockStressValues.IMPACTS.register(block,
-                    () -> CommonConfig.MECHANICAL_HERDER_STRESS_IMPACT.get()))
+                    CommonConfig.MECHANICAL_HERDER_STRESS_IMPACT::get))
             .item(MechanicalHerderItem::new)
             .model(NonNullBiConsumer.noop())
             .setData(ProviderType.LANG, NonNullBiConsumer.noop())
@@ -90,7 +90,7 @@ public class BlockRegistry {
             .loot(NonNullBiConsumer.noop())
             .setData(ProviderType.LANG, NonNullBiConsumer.noop())
             .onRegister(block -> BlockStressValues.IMPACTS.register(block,
-                    () -> CommonConfig.MECHANICAL_FEEDER_STRESS_IMPACT.get()))
+                    CommonConfig.MECHANICAL_FEEDER_STRESS_IMPACT::get))
             .item(MechanicalFeederItem::new)
             .model(NonNullBiConsumer.noop())
             .setData(ProviderType.LANG, NonNullBiConsumer.noop())
@@ -105,7 +105,7 @@ public class BlockRegistry {
             .loot(NonNullBiConsumer.noop())
             .setData(ProviderType.LANG, NonNullBiConsumer.noop())
             .onRegister(block -> BlockStressValues.IMPACTS.register(block,
-                    () -> CommonConfig.MECHANICAL_SHEARER_STRESS_IMPACT.get()))
+                    CommonConfig.MECHANICAL_SHEARER_STRESS_IMPACT::get))
             .item()
             .model(NonNullBiConsumer.noop())
             .setData(ProviderType.LANG, NonNullBiConsumer.noop())
@@ -123,14 +123,14 @@ public class BlockRegistry {
             .build()
             .register();
 
-    public static final BlockEntry<AugerBlock> AUGER = REGISTRATE
-            .block("auger", AugerBlock::new)
+    public static final BlockEntry<ScrewConveyorBlock> SCREW_CONVEYOR = REGISTRATE
+            .block("screw_conveyor", ScrewConveyorBlock::new)
             .initialProperties(SharedProperties::softMetal)
             .properties(p -> p.mapColor(MapColor.COLOR_GRAY)
                     .sound(SoundType.NETHERITE_BLOCK)
                     .noOcclusion())
             .transform(BlockRegistry::handmade)
-            .item(AugerItem::new)
+            .item(ScrewConveyorItem::new)
             .transform(BlockRegistry::handmadeItem)
             .build()
             .register();
@@ -149,7 +149,7 @@ public class BlockRegistry {
     public static final BlockEntry<LivestockDrainBlock> LIVESTOCK_DRAIN = REGISTRATE
             .block("livestock_drain", LivestockDrainBlock::new)
             .initialProperties(SharedProperties::copperMetal)
-            .properties(p -> p.noOcclusion())
+            .properties(BlockBehaviour.Properties::noOcclusion)
             .transform(BlockRegistry::handmade)
             .onRegister(CreateRegistrate.connectedTextures(() -> new LivestockDrainCTBehaviour()))
             .item()

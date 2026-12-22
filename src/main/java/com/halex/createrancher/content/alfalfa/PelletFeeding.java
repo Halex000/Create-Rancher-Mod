@@ -2,6 +2,7 @@ package com.halex.createrancher.content.alfalfa;
 
 import com.halex.createrancher.CommonConfig;
 import com.halex.createrancher.CreateRancher;
+import com.halex.createrancher.feature.Feature;
 import com.halex.createrancher.index.AttachmentRegistry;
 import com.halex.createrancher.index.BlockRegistry;
 import com.halex.createrancher.index.ItemRegistry;
@@ -57,7 +58,7 @@ public class PelletFeeding {
             return;
         }
         entity.removeData(AttachmentRegistry.DIGESTION);
-        if (!entity.isAlive())
+        if (!entity.isAlive() || !Feature.DUNG_AND_MANURE.enabled())
             return;
         entity.spawnAtLocation(new ItemStack(BlockRegistry.DUNG.get()));
         entity.playSound(SoundEvents.CHICKEN_EGG, 1, .6f);

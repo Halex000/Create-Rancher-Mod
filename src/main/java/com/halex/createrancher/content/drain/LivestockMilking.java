@@ -1,5 +1,6 @@
 package com.halex.createrancher.content.drain;
 
+import com.halex.createrancher.feature.Feature;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -69,8 +70,8 @@ public final class LivestockMilking {
 
         @Override
         public boolean equals(Object other) {
-            return other instanceof Filled that && container == that.container && ItemStack.isSameItemSameComponents(
-                    filled, that.filled);
+            return other instanceof Filled(ItemStack otherFilled, Item otherContainer) && container == otherContainer
+                    && ItemStack.isSameItemSameComponents(filled, otherFilled);
         }
 
         @Override
@@ -196,6 +197,8 @@ public final class LivestockMilking {
         if (filled.isEmpty() || filled.is(container.getItem()))
             return FluidStack.EMPTY;
         if (filled.is(Items.SUSPICIOUS_STEW)) {
+            if (!Feature.STEW_BUCKETS.enabled())
+                return FluidStack.EMPTY;
             FluidStack stew = new FluidStack(FluidRegistry.SUSPICIOUS_STEW.get().getSource(), 250);
             SuspiciousStewEffects effects = filled.get(DataComponents.SUSPICIOUS_STEW_EFFECTS);
             if (effects != null && !effects.effects()
@@ -236,15 +239,15 @@ public final class LivestockMilking {
                     .isEmpty())
                 continue;
             if (!recipe.getIngredients()
-                    .get(0)
+                    .getFirst()
                     .test(container))
                 continue;
             if (!ItemStack.isSameItemSameComponents(recipe.getResultItem(level.registryAccess()), filled))
                 continue;
             List<FluidStack> fluids = VersionCompat.requiredFluids(recipe);
-            if (!fluids.isEmpty() && !fluids.get(0)
+            if (!fluids.isEmpty() && !fluids.getFirst()
                     .isEmpty())
-                return fluids.get(0)
+                return fluids.getFirst()
                         .copy();
         }
         return FluidStack.EMPTY;

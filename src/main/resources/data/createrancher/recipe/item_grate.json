@@ -1,4 +1,19 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:or",
+      "values": [
+        {
+          "type": "createrancher:feature",
+          "feature": "grate_grills"
+        },
+        {
+          "type": "createrancher:feature",
+          "feature": "grate_belts"
+        }
+      ]
+    }
+  ],
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [

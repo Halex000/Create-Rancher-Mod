@@ -1,5 +1,6 @@
 package com.halex.createrancher.content.manure;
 
+import com.halex.createrancher.feature.Feature;
 import javax.annotation.Nullable;
 
 import com.halex.createrancher.index.BlockRegistry;
@@ -53,7 +54,7 @@ public class ManureBlock extends MudBlock {
     @Override
     public BlockState getToolModifiedState(BlockState state, UseOnContext context, ItemAbility itemAbility,
                                            boolean simulate) {
-        if (itemAbility == ItemAbilities.HOE_TILL && context.getLevel()
+        if (itemAbility == ItemAbilities.HOE_TILL && Feature.MANURE_FARMLAND.enabled() && context.getLevel()
                 .getBlockState(context.getClickedPos()
                         .above())
                 .isAir())

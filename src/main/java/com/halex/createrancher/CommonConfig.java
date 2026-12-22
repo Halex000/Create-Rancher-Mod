@@ -1,5 +1,6 @@
 package com.halex.createrancher;
 
+import com.halex.createrancher.feature.Feature;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 public class CommonConfig {
@@ -25,9 +26,9 @@ public class CommonConfig {
             .comment("How long an animal takes to digest Alfalfa Pellets before it drops Dung, in ticks.")
             .defineInRange("alfalfaDigestionTicks", 3600, 1, 1728000);
 
-    public static final ModConfigSpec.DoubleValue GRILL_SMOKING_TIME_MULTIPLIER = BUILDER
-            .comment("How long a Campfire Grill takes to smoke an item, as a multiple of the smoker recipe's time.")
-            .defineInRange("grillSmokingTimeMultiplier", 2.0, 0.01, 100.0);
+    public static final ModConfigSpec.IntValue GRILL_SMOKING_TICKS = BUILDER
+            .comment("How long a Campfire Grill takes to smoke an item, in ticks.")
+            .defineInRange("grillSmokingTicks", 200, 1, 72000);
 
     public static final ModConfigSpec.IntValue GRILL_HAUNTING_TICKS = BUILDER
             .comment("How long a Soul Campfire Grill takes to haunt an item, in ticks.")
@@ -40,6 +41,13 @@ public class CommonConfig {
     public static final ModConfigSpec.IntValue GRILL_WASHING_TICKS = BUILDER
             .comment("How long a heated Cauldron Grill of water takes to wash an item, in ticks.")
             .defineInRange("grillWashingTicks", 200, 1, 72000);
+
+    static {
+        BUILDER.comment("Set any of these to true to turn that part of the mod off. Changes apply after restarting.")
+                .push("features");
+        Feature.defineAll(BUILDER);
+        BUILDER.pop();
+    }
 
     public static final ModConfigSpec SPEC = BUILDER.build();
 }

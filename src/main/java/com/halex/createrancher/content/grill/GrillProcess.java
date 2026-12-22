@@ -37,10 +37,7 @@ public enum GrillProcess {
 
         @Override
         public int getTime(ItemStack stack, Level level) {
-            int time = smokingRecipe(stack, level).map(recipe -> recipe.value()
-                            .getCookingTime())
-                    .orElse(100);
-            return Math.max(1, (int) Math.round(time * CommonConfig.GRILL_SMOKING_TIME_MULTIPLIER.get()));
+            return CommonConfig.GRILL_SMOKING_TICKS.get();
         }
     },
 

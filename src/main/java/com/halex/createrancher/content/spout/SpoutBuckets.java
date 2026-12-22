@@ -1,5 +1,6 @@
 package com.halex.createrancher.content.spout;
 
+import com.halex.createrancher.feature.Feature;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.fluids.spout.SpoutBlockEntity;
 import com.simibubi.create.content.fluids.transfer.GenericItemEmptying;
@@ -30,7 +31,8 @@ public class SpoutBuckets {
         BlockPos pos = event.getPos();
         Player player = event.getEntity();
         ItemStack held = event.getItemStack();
-        if (player.isSecondaryUseActive() || !AllBlocks.SPOUT.has(level.getBlockState(pos))
+        if (!Feature.SPOUT_TWEAKS.enabled() || player.isSecondaryUseActive() || !AllBlocks.SPOUT.has(level
+                .getBlockState(pos))
                 || !(level.getBlockEntity(pos) instanceof SpoutBlockEntity spout) || !isBucket(level, held))
             return;
         IFluidHandler tank = level.getCapability(Capabilities.FluidHandler.BLOCK, pos, null);

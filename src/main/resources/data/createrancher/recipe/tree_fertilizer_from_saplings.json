@@ -1,4 +1,14 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "createrancher:feature",
+      "feature": "alfalfa_recipes"
+    },
+    {
+      "type": "createrancher:feature",
+      "feature": "dung_recipes"
+    }
+  ],
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [

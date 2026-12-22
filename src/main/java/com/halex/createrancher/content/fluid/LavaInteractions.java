@@ -7,6 +7,7 @@ import java.util.function.Supplier;
 
 import javax.annotation.Nullable;
 
+import com.halex.createrancher.feature.Feature;
 import com.halex.createrancher.index.FluidRegistry;
 
 import net.minecraft.world.level.block.Block;
@@ -38,9 +39,12 @@ public final class LavaInteractions {
     private LavaInteractions() {
     }
 
-    // A lava source always turns to obsidian
+    // A lava source always turns to obsidian. Cobblestone and stone replace the other blocks when specialty lava
+    // generators are disabled.
     private static void add(Supplier<? extends FlowingFluid> fluid, Block cobble, Block stone) {
-        ALL.put(fluid, new Interaction(fluid, Blocks.OBSIDIAN, cobble, stone));
+        boolean specialty = Feature.SPECIALTY_LAVA.enabled();
+        ALL.put(fluid, new Interaction(fluid, Blocks.OBSIDIAN, specialty ? cobble : Blocks.COBBLESTONE,
+                specialty ? stone : Blocks.STONE));
     }
 
     // What lava and this fluid make, or null

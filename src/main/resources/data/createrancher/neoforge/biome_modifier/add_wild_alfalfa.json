@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "createrancher:feature",
+      "feature": "wild_alfalfa"
+    }
+  ],
   "type": "neoforge:add_features",
   "biomes": "#c:is_plains",
   "features": "createrancher:wild_alfalfa",

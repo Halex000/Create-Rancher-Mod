@@ -1,5 +1,6 @@
 package com.halex.createrancher.content.milk;
 
+import com.halex.createrancher.feature.Feature;
 import com.halex.createrancher.index.ItemRegistry;
 import com.halex.createrancher.mixin.MushroomCowAccessor;
 
@@ -28,7 +29,7 @@ public class CowCans {
 
     private static void onInteract(PlayerInteractEvent.EntityInteract event) {
         ItemStack held = event.getItemStack();
-        if (!held.is(ItemRegistry.EMPTY_CAN.get()) || !(event.getTarget() instanceof Animal animal) || animal.isBaby()
+        if (!Feature.CANS.enabled() || !held.is(ItemRegistry.EMPTY_CAN.get()) || !(event.getTarget() instanceof Animal animal) || animal.isBaby()
                 || !(animal instanceof Cow || animal instanceof Goat))
             return;
         Player player = event.getEntity();

@@ -43,13 +43,13 @@ public class PartialModelRegistry {
 
     private static final String HELIX_VERSION = "_lite";
 
-    public static final PartialModel[] AUGER_HELIX = Arrays.stream(new String[] {"single", "bottom", "middle", "top"})
-            .map(part -> block("auger/helix_" + part + HELIX_VERSION))
+    public static final PartialModel[] SCREW_CONVEYOR_HELIX = Arrays.stream(new String[] {"single", "bottom", "middle", "top"})
+            .map(part -> block("screw_conveyor/helix_" + part + HELIX_VERSION))
             .toArray(PartialModel[]::new);
-    public static final PartialModel AUGER_HELIX_EVEN = block("auger/helix_unit_even" + HELIX_VERSION);
-    public static final PartialModel AUGER_HELIX_ODD = block("auger/helix_unit_odd" + HELIX_VERSION);
-    public static final PartialModel AUGER_DIAGONAL_AXLE = block("auger/diagonal_axle");
-    public static final PartialModel AUGER_JOINT_AXLE = block("auger/joint_axle");
+    public static final PartialModel SCREW_CONVEYOR_HELIX_EVEN = block("screw_conveyor/helix_unit_even" + HELIX_VERSION);
+    public static final PartialModel SCREW_CONVEYOR_HELIX_ODD = block("screw_conveyor/helix_unit_odd" + HELIX_VERSION);
+    public static final PartialModel SCREW_CONVEYOR_DIAGONAL_AXLE = block("screw_conveyor/diagonal_axle");
+    public static final PartialModel SCREW_CONVEYOR_JOINT_AXLE = block("screw_conveyor/joint_axle");
 
     public static final PartialModel[]
             GRATED_BELT_CASING_X = casings("x", "west", "east"),

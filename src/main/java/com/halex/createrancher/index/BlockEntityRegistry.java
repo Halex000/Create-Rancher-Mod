@@ -22,9 +22,9 @@ import com.halex.createrancher.content.grill.GrillRenderer;
 import com.halex.createrancher.content.herder.MechanicalHerderBlockEntity;
 import com.halex.createrancher.content.herder.MechanicalHerderRenderer;
 import com.halex.createrancher.content.herder.MechanicalHerderVisual;
-import com.halex.createrancher.content.auger.AugerBlockEntity;
-import com.halex.createrancher.content.auger.AugerRenderer;
-import com.halex.createrancher.content.auger.AugerVisual;
+import com.halex.createrancher.content.screwconveyor.ScrewConveyorBlockEntity;
+import com.halex.createrancher.content.screwconveyor.ScrewConveyorRenderer;
+import com.halex.createrancher.content.screwconveyor.ScrewConveyorVisual;
 import com.simibubi.create.content.kinetics.mechanicalArm.ArmRenderer;
 import com.simibubi.create.content.kinetics.mechanicalArm.ArmVisual;
 import com.tterrag.registrate.util.entry.BlockEntityEntry;
@@ -66,7 +66,7 @@ public class BlockEntityRegistry {
             .register();
 
     public static final BlockEntityEntry<CrateBlockEntity> CRATE = REGISTRATE
-            .<CrateBlockEntity>blockEntity("crate", (type, pos, state) -> new CrateBlockEntity(type, pos, state))
+            .<CrateBlockEntity>blockEntity("crate", CrateBlockEntity::new)
             .validBlocks(BlockRegistry.CRATE)
             .register();
 
@@ -77,11 +77,11 @@ public class BlockEntityRegistry {
             .renderer(() -> LiquidBlazeBurnerRenderer::new)
             .register();
 
-    public static final BlockEntityEntry<AugerBlockEntity> AUGER = REGISTRATE
-            .blockEntity("auger", AugerBlockEntity::new)
-            .visual(() -> AugerVisual::new)
-            .validBlocks(BlockRegistry.AUGER)
-            .renderer(() -> AugerRenderer::new)
+    public static final BlockEntityEntry<ScrewConveyorBlockEntity> SCREW_CONVEYOR = REGISTRATE
+            .blockEntity("screw_conveyor", ScrewConveyorBlockEntity::new)
+            .visual(() -> ScrewConveyorVisual::new)
+            .validBlocks(BlockRegistry.SCREW_CONVEYOR)
+            .renderer(() -> ScrewConveyorRenderer::new)
             .register();
 
     public static final BlockEntityEntry<SmartDepotBlockEntity> SMART_DEPOT = REGISTRATE

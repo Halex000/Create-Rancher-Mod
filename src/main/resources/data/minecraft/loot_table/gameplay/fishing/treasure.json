@@ -74,6 +74,12 @@
               "options": "#minecraft:on_random_loot"
             }
           ],
+          "conditions": [
+            {
+              "condition": "createrancher:feature",
+              "feature": "fishing_net"
+            }
+          ],
           "name": "createrancher:fishing_net",
           "weight": 2
         },

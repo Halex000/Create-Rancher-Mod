@@ -1,5 +1,6 @@
 package com.halex.createrancher;
 
+import com.halex.createrancher.feature.FeatureRegistry;
 import com.halex.createrancher.content.herder.ConfigureMechanicalHerderPacket;
 import com.halex.createrancher.compat.jei.JeiConversions;
 import com.halex.createrancher.content.drain.LivestockMilking;
@@ -35,6 +36,9 @@ import com.simibubi.create.foundation.item.KineticStats;
 import com.simibubi.create.foundation.item.TooltipModifier;
 import com.mojang.logging.LogUtils;
 import net.createmod.catnip.lang.FontHelper.Palette;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.Direction;
 import net.neoforged.api.distmarker.Dist;
@@ -55,6 +59,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.fluids.capability.wrappers.FluidBucketWrapper;
 import net.neoforged.neoforge.items.wrapper.InvWrapper;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
 import org.slf4j.Logger;
 
 @Mod(CreateRancher.MOD_ID)
@@ -69,6 +74,7 @@ public class CreateRancher {
                     .andThen(TooltipModifier.mapNull(KineticStats.create(item))));
 
     public CreateRancher(IEventBus eventBus, ModContainer modContainer) {
+        modContainer.registerConfig(ModConfig.Type.STARTUP, StartupConfig.SPEC);
         modContainer.registerConfig(ModConfig.Type.COMMON, CommonConfig.SPEC);
         REGISTRATE.registerEventListeners(eventBus);
 
@@ -85,6 +91,7 @@ public class CreateRancher {
         ParticleRegistry.register(eventBus);
         PlacementRegistry.register(eventBus);
         RecipeRegistry.register(eventBus);
+        FeatureRegistry.register(eventBus);
         CreateRancherTabs.register(eventBus);
         JoistWoods.register(eventBus);
         JoistPacks.register(eventBus);
@@ -107,6 +114,15 @@ public class CreateRancher {
         eventBus.addListener(this::setupClient);
         eventBus.addListener(this::registerPayloads);
         eventBus.addListener(this::registerCapabilities);
+        eventBus.addListener(this::keepOldNames);
+    }
+
+    // Turns augers saved by older versions into screw conveyors
+    private void keepOldNames(RegisterEvent event) {
+        ResourceKey<? extends Registry<?>> key = event.getRegistryKey();
+        if (key.equals(Registries.BLOCK) || key.equals(Registries.ITEM) || key.equals(Registries.BLOCK_ENTITY_TYPE))
+            event.getRegistry()
+                    .addAlias(asResource("auger"), asResource("screw_conveyor"));
     }
 
     private void setup(final FMLCommonSetupEvent event) {
@@ -136,8 +152,8 @@ public class CreateRancher {
                 (fisher, side) -> fisher.getItemHandler());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, BlockEntityRegistry.CRATE.get(),
                 (crate, side) -> new InvWrapper(crate));
-        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, BlockEntityRegistry.AUGER.get(),
-                (auger, side) -> auger.getItemHandler());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, BlockEntityRegistry.SCREW_CONVEYOR.get(),
+                (screwConveyor, side) -> screwConveyor.getItemHandler());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, BlockEntityRegistry.SMART_DEPOT.get(),
                 (depot, side) -> side == Direction.DOWN ? null : depot.getItemHandler());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, BlockEntityRegistry.MECHANICAL_SHEARER.get(),

@@ -1,4 +1,14 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "createrancher:feature",
+      "feature": "alfalfa"
+    },
+    {
+      "type": "createrancher:feature",
+      "feature": "dung_and_manure"
+    }
+  ],
   "type": "create:mixing",
   "ingredients": [
     {

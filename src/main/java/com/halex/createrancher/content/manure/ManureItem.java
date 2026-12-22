@@ -1,5 +1,8 @@
 package com.halex.createrancher.content.manure;
 
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.InteractionResult;
+import com.halex.createrancher.feature.Feature;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.dispenser.OptionalDispenseItemBehavior;
@@ -15,6 +18,11 @@ public class ManureItem extends BoneMealItem {
         super(properties);
     }
 
+    @Override
+    public InteractionResult useOn(UseOnContext context) {
+        return Feature.MANURE_BONEMEAL.enabled() ? super.useOn(context) : InteractionResult.PASS;
+    }
+
     // Lets dispensers use manure like bone meal
     public static void registerDispenserBehaviour(ManureItem item) {
         DispenserBlock.registerBehavior(item, new OptionalDispenseItemBehavior() {
@@ -25,7 +33,8 @@ public class ManureItem extends BoneMealItem {
                 BlockPos target = source.pos()
                         .relative(source.state()
                                 .getValue(DispenserBlock.FACING));
-                if (!growCrop(stack, level, target) && !growWaterPlant(stack, level, target, null))
+                if (!Feature.MANURE_BONEMEAL.enabled() || !applyBonemeal(stack, level, target, null)
+                        && !growWaterPlant(stack, level, target, null))
                     setSuccess(false);
                 else if (!level.isClientSide)
                     level.levelEvent(1505, target, 15);

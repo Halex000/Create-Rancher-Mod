@@ -1,4 +1,18 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "createrancher:feature",
+      "feature": "cans"
+    },
+    {
+      "type": "createrancher:feature",
+      "feature": "new_stews"
+    },
+    {
+      "type": "createrancher:feature",
+      "feature": "stew_buckets"
+    }
+  ],
   "type": "create:emptying",
   "ingredients": [
     {

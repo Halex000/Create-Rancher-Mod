@@ -1,0 +1,11 @@
+{
+  "parent": "block/block",
+  "loader": "neoforge:obj",
+  "flip_v": true,
+  "model": "createrancher:models/block/screw_conveyor/helix_top.obj",
+  "render_type": "minecraft:solid",
+  "textures": {
+    "blade": "createrancher:block/screw_conveyor/blade",
+    "particle": "createrancher:block/screw_conveyor/ends"
+  }
+}

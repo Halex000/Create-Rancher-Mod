@@ -1,5 +1,8 @@
 package com.halex.createrancher;
 
+import net.minecraft.world.item.ItemStackLinkedSet;
+import com.halex.createrancher.feature.Hidden;
+import java.util.Set;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -38,11 +41,12 @@ public class CreateRancherTabs {
         modBus.addListener(EventPriority.LOWEST, CreateRancherTabs::suspiciousStews);
         modBus.addListener(EventPriority.LOWEST, CreateRancherTabs::joists);
         modBus.addListener(EventPriority.LOWEST, CreateRancherTabs::arrange);
+        modBus.addListener(EventPriority.LOWEST, CreateRancherTabs::hide);
     }
 
     private static final List<String> ORDER = List.of(
             "mechanical_herder", "mechanical_feeder", "mechanical_shearer", "mechanical_fisher", "livestock_drain",
-            "auger", "smart_depot", "liquid_blaze_burner", "item_grate", "crate", "tannic_powder",
+            "screw_conveyor", "smart_depot", "liquid_blaze_burner", "item_grate", "crate", "tannic_powder",
             "stained_log", "stained_wood", "stripped_stained_log", "stripped_stained_wood", "stained_planks",
             "stained_stairs", "stained_slab", "stained_fence", "stained_fence_gate", "stained_door",
             "stained_trapdoor", "stained_pressure_plate", "stained_button", "stained_sign", "stained_hanging_sign",
@@ -75,6 +79,19 @@ public class CreateRancherTabs {
             event.remove(stack, visibility);
         for (int i : sorted)
             event.accept(entries.get(i), visibility);
+    }
+
+    // Takes the items of turned off features out of every tab
+    private static void hide(BuildCreativeModeTabContentsEvent event) {
+        Set<ItemStack> hidden = ItemStackLinkedSet.createTypeAndComponentsSet();
+        for (ItemStack stack : event.getParentEntries())
+            if (Hidden.item(stack))
+                hidden.add(stack);
+        for (ItemStack stack : event.getSearchEntries())
+            if (Hidden.item(stack))
+                hidden.add(stack);
+        for (ItemStack stack : hidden)
+            event.remove(stack, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
     }
 
     private static int place(ItemStack stack) {

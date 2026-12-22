@@ -1,5 +1,6 @@
 package com.halex.createrancher.content.grate;
 
+import com.halex.createrancher.feature.Feature;
 import com.halex.createrancher.content.grill.CampfireGrillBlock;
 import com.halex.createrancher.content.grill.CauldronGrillBlock;
 import com.simibubi.create.AllBlocks;
@@ -29,7 +30,7 @@ public class ItemGrateItem extends Item {
         BlockState state = level.getBlockState(pos);
         Player player = context.getPlayer();
 
-        if (AllBlocks.BELT.has(state)) {
+        if (AllBlocks.BELT.has(state) && Feature.GRATE_BELTS.enabled()) {
             if (!BeltGrates.canHoldGrate(state)) {
                 if (player != null && !level.isClientSide)
                     player.displayClientMessage(Component.translatable(state.getValue(BeltBlock.SLOPE)
@@ -45,7 +46,7 @@ public class ItemGrateItem extends Item {
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
 
-        if (CampfireGrillBlock.canBecomeGrill(state)) {
+        if (CampfireGrillBlock.canBecomeGrill(state) && Feature.GRATE_GRILLS.enabled()) {
             if (!level.isClientSide) {
                 CampfireGrillBlock.convertCampfire(level, pos, state);
                 context.getItemInHand()
@@ -54,7 +55,7 @@ public class ItemGrateItem extends Item {
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
 
-        if (CauldronGrillBlock.canBecomeGrill(state)) {
+        if (CauldronGrillBlock.canBecomeGrill(state) && Feature.GRATE_GRILLS.enabled()) {
             if (!level.isClientSide) {
                 CauldronGrillBlock.convertCauldron(level, pos, state);
                 context.getItemInHand()

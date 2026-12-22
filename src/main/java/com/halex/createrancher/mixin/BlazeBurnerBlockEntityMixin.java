@@ -1,5 +1,6 @@
 package com.halex.createrancher.mixin;
 
+import com.halex.createrancher.feature.Feature;
 import javax.annotation.ParametersAreNonnullByDefault;
 
 import org.spongepowered.asm.mixin.Mixin;
@@ -48,7 +49,7 @@ public abstract class BlazeBurnerBlockEntityMixin {
     @Inject(method = "tryUpdateFuel", at = @At("HEAD"), cancellable = true)
     private void createrancher$takeBiofuel(ItemStack stack, boolean forceOverflow, boolean simulate,
                                       CallbackInfoReturnable<Boolean> cir) {
-        if (!stack.is(FluidRegistry.BIOFUEL.get()
+        if (!Feature.BIOFUEL.enabled() || !stack.is(FluidRegistry.BIOFUEL.get()
                 .getBucket()))
             return;
         BlazeBurnerBlockEntity self = (BlazeBurnerBlockEntity) (Object) this;

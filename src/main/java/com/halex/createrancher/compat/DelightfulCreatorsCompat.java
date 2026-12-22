@@ -1,5 +1,6 @@
 package com.halex.createrancher.compat;
 
+import com.halex.createrancher.feature.Feature;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -43,6 +44,8 @@ public final class DelightfulCreatorsCompat {
 
     // The recipes with Delightful Creators' shared stews made by the mod's recipes alone and used as the mod's fluids
     public static List<RecipeHolder<?>> apply(List<RecipeHolder<?>> recipes, HolderLookup.Provider registries) {
+        if (!Feature.STEW_BUCKETS.enabled())
+            return recipes;
         Map<Fluid, Fluid> swaps = new LinkedHashMap<>();
         for (String name : SHARED) {
             ResourceLocation theirs = ResourceLocation.fromNamespaceAndPath(MOD, name);
@@ -141,7 +144,7 @@ public final class DelightfulCreatorsCompat {
         for (RecipeHolder<?> holder : recipes) {
             if (!(holder.value() instanceof FillingRecipe filling) || filling.getIngredients()
                     .isEmpty() || !filling.getIngredients()
-                    .get(0)
+                    .getFirst()
                     .test(new ItemStack(Items.BOWL)))
                 continue;
             List<FluidStack> fluids = VersionCompat.requiredFluids(filling);
@@ -149,7 +152,7 @@ public final class DelightfulCreatorsCompat {
                 continue;
             Item made = filling.getResultItem(registries)
                     .getItem();
-            FluidStack fluid = fluids.get(0);
+            FluidStack fluid = fluids.getFirst();
             if (fluid.getFluid() == from)
                 fromServings.put(made, fluid.getAmount());
             else if (fluid.getFluid() == to)

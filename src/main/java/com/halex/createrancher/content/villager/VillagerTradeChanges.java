@@ -1,5 +1,6 @@
 package com.halex.createrancher.content.villager;
 
+import com.halex.createrancher.feature.Feature;
 import java.util.List;
 import java.util.Optional;
 
@@ -75,18 +76,20 @@ public class VillagerTradeChanges {
     }
 
     private static void onTrades(VillagerTradesEvent event) {
-        if (event.getType() == VillagerProfession.FARMER)
+        if (event.getType() == VillagerProfession.FARMER && Feature.ALFALFA_TRADES.enabled())
             event.getTrades()
                     .get(1)
                     .add(new EmeraldForItems(new ItemCost(ItemRegistry.ALFALFA.get(), ALFALFA_WANTED), ALFALFA_STOCK,
                             ALFALFA_EXPERIENCE));
-        if (event.getType() == VillagerProfession.FISHERMAN)
+        if (event.getType() == VillagerProfession.FISHERMAN && Feature.FISHING_NET.enabled())
             rodOrNet(event.getTrades()
                     .get(3));
     }
 
     // Adds alfalfa seeds for an emerald to the wandering trader's trades
     private static void onWandererTrades(WandererTradesEvent event) {
+        if (!Feature.ALFALFA_TRADES.enabled())
+            return;
         event.getGenericTrades()
                 .add(new BasicItemListing(1, ItemRegistry.ALFALFA_SEEDS.asStack(), SEEDS_STOCK, 1, 0.05f));
     }

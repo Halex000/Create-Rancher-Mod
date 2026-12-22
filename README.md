@@ -85,13 +85,13 @@ A brass funnel and a depot in one block.
   this mode it waits for any press, deployer, spout or fan to finish first.
 - Redstone stops it.
 
-### Auger
+### Screw Conveyor
 
 Moves items up, down or sideways.
 
-- Place augers end to end. They work upright or lying flat, and a shaft at either end turns the whole line. No
+- Place screw conveyors end to end. They work upright or lying flat, and a shaft at either end turns the whole line. No
   extra stress.
-- Place one against the side of an upright auger to make a diagonal, like Create's chute.
+- Place one against the side of an upright screw conveyor to make a diagonal, like Create's chute.
 - Counter-clockwise carries items up (or east/south when flat), clockwise carries them down.
 - Funnels, hoppers and arms can put items in or take them out anywhere along it. Items wait at the end.
 - An end facing a chest pulls from it or pushes into it, depending on which way it turns.
@@ -190,6 +190,31 @@ girders but can't hold a shaft.
 - Everything works on Create Aeronautics ships. A machine's target has to be on the same ship, and it's forgotten if
   the ship splits apart.
 
+## Config
+
+`config/createrancher-common.toml` has a `[features]` section. Set a setting to `true` to turn that part of the mod
+off, then restart. That feature's recipes, drops, trades and world generation will be disabled, and its items are hidden in JEI and the
+creative menu. Blocks and items that already exist in a world stay.
+
+The settings are grouped into categories, and each one has its own menu in Create's in-game config screen.
+
+- **Mechanical Blocks:** `disableItemGrateBelts`, `disableItemGrateGrilling`, `disableLiquidBlazeBurner`,
+  `disableLivestockDrain`, `disableMechanicalFeeder`, `disableMechanicalFisher`, `disableMechanicalHerder`,
+  `disableMechanicalShearer`, `disableScrewConveyor`, `disableSmartDepot`. 
+- **Alfalfa:** `disableAllAlfalfaFeatures`, `disableWildAlfalfaGeneration`,
+  `disableAlfalfaVillageGeneration`, `disableAlfalfaTrades`, `disableExtraAlfalfaRecipes`, `disableAlfalfaPellets`.
+- **Dung & Manure:** `disableAllDungFeatures`, `disableExtraDungRecipes`, `disableBiofuel`, `disableManureFarmland`,
+  `disableManureBonemeal`.
+- **Tannin & Stained Wood:** `disableAllTanninFeatures`, `disableExtraTanninRecipes`, `disableStainedWood`,
+  `disableCrates`.
+- **Food:** `disableCans`, `disableNewStews`, `disableStewBuckets`, `disableRabbitStewRecipeTweak`,
+  `disableChocolateMilk`.
+- **Miscellaneous:** `disableFishingNet`, `disableTreasureHunter`, `disableJoists`, `disableNewPotions`,
+  `disableSatchel`, `disableSpoutTweaks`, `disableNewDirtRecipes`, `disableSugarFromSweetBerries`,
+  `disableSpecialtyLavaGenerators`.
+
+`config/createrancher-startup.toml` has `disableModdedJoists`, which stops joists being made for other mods' woods.
+
 ## Development
 
 - Java 21
@@ -206,7 +231,7 @@ The keys are numbered in the order `.text()` is called, so keep the lang file in
 ## Credits
 
 - Many textures are recoloured or cut down from Create's: the powders, stew fluids and buckets, grill legs, Liquid
-  Blaze Burner, Auger, Smart Depot and Livestock Drain. Create is by simibubi and the Create team, under the
+  Blaze Burner, Screw Conveyor, Smart Depot and Livestock Drain. Create is by simibubi and the Create team, under the
   [MIT licence](https://github.com/Creators-of-Create/Create).
 - The Wooden Joists use Create's Metal Girder model and code.
 - The new stew bowls, the Chocolate Milk Bucket and the Alfalfa Bale are recoloured from Minecraft's textures.

@@ -1,4 +1,14 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "createrancher:feature",
+      "feature": "stained_wood"
+    },
+    {
+      "type": "createrancher:feature",
+      "feature": "tannin"
+    }
+  ],
   "type": "create:item_application",
   "ingredients": [
     {

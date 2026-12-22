@@ -1,5 +1,6 @@
 package com.halex.createrancher.content.stew;
 
+import com.halex.createrancher.feature.Feature;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashSet;
@@ -133,6 +134,10 @@ public final class StewRecipes {
         }
 
         Set<SuspiciousStewEffects> allEffects = new LinkedHashSet<>(SuspiciousStews.allEffects());
+        if (!Feature.STEW_BUCKETS.enabled()) {
+            stews.clear();
+            allEffects.clear();
+        }
         for (Stew stew : stews.values()) {
             allEffects.add(stew.effects());
             ResourceLocation id = mixingId(stew.flower());
@@ -173,6 +178,7 @@ public final class StewRecipes {
             else if (made.is(ItemRegistry.CAN_OF_SUSPICIOUS_STEW.get()))
                 inCans.add(effects);
         }
+        boolean cans = Feature.CANS.enabled();
         for (SuspiciousStewEffects effects : allEffects) {
             if (effects.effects()
                     .isEmpty())
@@ -180,13 +186,13 @@ public final class StewRecipes {
             if (!inBowls.contains(effects))
                 parse(fillingId("suspicious_stew_", effects, ids), filling(ops, "minecraft:bowl",
                         "minecraft:suspicious_stew", effects), ops, added, ids);
-            if (!inCans.contains(effects))
+            if (cans && !inCans.contains(effects))
                 parse(fillingId("can_of_suspicious_stew_", effects, ids), filling(ops, "createrancher:empty_can",
                         "createrancher:can_of_suspicious_stew", effects), ops, added, ids);
             FluidStack stew = new FluidStack(FluidRegistry.SUSPICIOUS_STEW.get()
                     .getSource(), SERVING);
             stew.set(DataComponents.SUSPICIOUS_STEW_EFFECTS, effects);
-            if (!poursOut(emptying, withEffects(ItemRegistry.CAN_OF_SUSPICIOUS_STEW.asStack(), effects)))
+            if (cans && !poursOut(emptying, withEffects(ItemRegistry.CAN_OF_SUSPICIOUS_STEW.asStack(), effects)))
                 parse(effectsId("emptying/can_of_suspicious_stew_", effects, ids), emptying(ops, withComponents(ops,
                         "createrancher:can_of_suspicious_stew", effects), "createrancher:empty_can", stew), ops, added,
                         ids);
@@ -201,7 +207,7 @@ public final class StewRecipes {
                     .equals(CreateRancher.MOD_ID) || !(holder.value() instanceof FillingRecipe filling) || filling
                     .getIngredients()
                     .isEmpty() || !filling.getIngredients()
-                    .get(0)
+                    .getFirst()
                     .test(new ItemStack(Items.BOWL)))
                 continue;
             ItemStack made = filling.getResultItem(registries);
@@ -213,7 +219,7 @@ public final class StewRecipes {
             JsonObject ingredient = new JsonObject();
             ingredient.addProperty("item", item.toString());
             parse(CreateRancher.asResource("emptying/" + name(item)), emptying(ops, ingredient, "minecraft:bowl",
-                    fluids.get(0)), ops, added, ids);
+                    fluids.getFirst()), ops, added, ids);
         }
 
         return added;

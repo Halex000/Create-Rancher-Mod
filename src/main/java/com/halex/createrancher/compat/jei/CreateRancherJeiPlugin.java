@@ -9,6 +9,8 @@ import javax.annotation.Nullable;
 
 import com.halex.createrancher.CreateRancher;
 import com.halex.createrancher.content.burner.LiquidBlazeBurnerFuels;
+import com.halex.createrancher.feature.Feature;
+import com.halex.createrancher.feature.Hidden;
 import com.halex.createrancher.index.BlockRegistry;
 import com.halex.createrancher.index.ItemRegistry;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
@@ -16,14 +18,17 @@ import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.constants.RecipeTypes;
+import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.ingredients.subtypes.ISubtypeInterpreter;
 import mezz.jei.api.ingredients.subtypes.UidContext;
+import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
-import mezz.jei.api.runtime.IJeiRuntime;
 import mezz.jei.api.registration.ISubtypeRegistration;
+import mezz.jei.api.runtime.IIngredientManager;
+import mezz.jei.api.runtime.IJeiRuntime;
 import net.minecraft.core.Holder;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponents;
@@ -40,6 +45,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.ShapelessRecipe;
 import net.minecraft.world.level.block.SuspiciousEffectHolder;
+import net.neoforged.neoforge.fluids.FluidStack;
 
 // Adds the mod's recipes, tabs and items to JEI
 @JeiPlugin
@@ -48,6 +54,7 @@ public class CreateRancherJeiPlugin implements IModPlugin {
     private final List<CreateRecipeCategory<?>> grillCategories = new ArrayList<>();
     @Nullable
     private static IJeiRuntime runtime;
+    private static boolean showsFuels;
     private static final Set<LiquidBlazeBurnerFuels.Fuel> shownFuels = new HashSet<>();
 
     @Override
@@ -63,16 +70,40 @@ public class CreateRancherJeiPlugin implements IModPlugin {
     @Override
     public void registerCategories(IRecipeCategoryRegistration registration) {
         grillCategories.clear();
-        grillCategories.addAll(GrillCategories.create());
-        registration.addRecipeCategories(grillCategories.toArray(IRecipeCategory[]::new));
-        registration.addRecipeCategories(new LiquidBlazeBurnerFuelCategory(registration.getJeiHelpers()
-                .getGuiHelper()));
+        if (Feature.GRATE_GRILLS.enabled()) {
+            grillCategories.addAll(GrillCategories.create());
+            registration.addRecipeCategories(grillCategories.toArray(IRecipeCategory[]::new));
+        }
+        showsFuels = Feature.LIQUID_BLAZE_BURNER.enabled();
+        if (showsFuels)
+            registration.addRecipeCategories(new LiquidBlazeBurnerFuelCategory(registration.getJeiHelpers()
+                    .getGuiHelper()));
     }
 
     @Override
     public void onRuntimeAvailable(IJeiRuntime jeiRuntime) {
         runtime = jeiRuntime;
         fuelsReceived();
+        if (!Feature.anyOff())
+            return;
+        hide(jeiRuntime.getIngredientManager());
+        HiddenPages.hide(jeiRuntime.getRecipeManager());
+    }
+
+    // Takes the items and fluids of turned off features out of JEI
+    private static void hide(IIngredientManager ingredients) {
+        List<ItemStack> items = ingredients.getAllIngredients(VanillaTypes.ITEM_STACK)
+                .stream()
+                .filter(Hidden::item)
+                .toList();
+        if (!items.isEmpty())
+            ingredients.removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK, items);
+        List<FluidStack> fluids = ingredients.getAllIngredients(NeoForgeTypes.FLUID_STACK)
+                .stream()
+                .filter(Hidden::fluid)
+                .toList();
+        if (!fluids.isEmpty())
+            ingredients.removeIngredientsAtRuntime(NeoForgeTypes.FLUID_STACK, fluids);
     }
 
     @Override
@@ -82,7 +113,7 @@ public class CreateRancherJeiPlugin implements IModPlugin {
 
     // Adds fuels JEI doesn't have yet
     public static void fuelsReceived() {
-        if (runtime == null)
+        if (runtime == null || !showsFuels)
             return;
         List<LiquidBlazeBurnerFuels.Fuel> missing = LiquidBlazeBurnerFuels.available()
                 .stream()
@@ -98,15 +129,21 @@ public class CreateRancherJeiPlugin implements IModPlugin {
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         grillCategories.forEach(category -> category.registerCatalysts(registration));
-        registration.addRecipeCatalyst(BlockRegistry.LIQUID_BLAZE_BURNER.asStack(), LiquidBlazeBurnerFuelCategory.TYPE);
+        if (showsFuels)
+            registration.addRecipeCatalyst(BlockRegistry.LIQUID_BLAZE_BURNER.asStack(),
+                    LiquidBlazeBurnerFuelCategory.TYPE);
     }
 
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
         grillCategories.forEach(category -> category.registerRecipes(registration));
         shownFuels.clear();
-        shownFuels.addAll(LiquidBlazeBurnerFuels.available());
-        registration.addRecipes(LiquidBlazeBurnerFuelCategory.TYPE, LiquidBlazeBurnerFuels.available());
+        if (showsFuels) {
+            shownFuels.addAll(LiquidBlazeBurnerFuels.available());
+            registration.addRecipes(LiquidBlazeBurnerFuelCategory.TYPE, LiquidBlazeBurnerFuels.available());
+        }
+        if (!Feature.CANS.enabled())
+            return;
         List<RecipeHolder<CraftingRecipe>> recipes = new ArrayList<>();
         Ingredient can = Ingredient.of(ItemRegistry.EMPTY_CAN.get());
         Ingredient brown = Ingredient.of(Items.BROWN_MUSHROOM);

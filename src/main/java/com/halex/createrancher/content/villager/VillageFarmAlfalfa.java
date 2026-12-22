@@ -1,5 +1,6 @@
 package com.halex.createrancher.content.villager;
 
+import com.halex.createrancher.feature.Feature;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -25,6 +26,8 @@ public class VillageFarmAlfalfa {
     }
 
     private static void onServerAboutToStart(ServerAboutToStartEvent event) {
+        if (!Feature.ALFALFA_VILLAGES.enabled())
+            return;
         Registry<StructureProcessorList> lists = event.getServer()
                 .registryAccess()
                 .registryOrThrow(Registries.PROCESSOR_LIST);

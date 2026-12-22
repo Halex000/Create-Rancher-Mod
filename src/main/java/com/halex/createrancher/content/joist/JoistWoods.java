@@ -1,5 +1,6 @@
 package com.halex.createrancher.content.joist;
 
+import com.halex.createrancher.StartupConfig;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -109,6 +110,9 @@ public final class JoistWoods {
     private static void onRegister(RegisterEvent event) {
         if (event.getRegistryKey() == Registries.BLOCK) {
             for (Found found : find(ModResources::blockTag, BuiltInRegistries.BLOCK::containsKey)) {
+                if (StartupConfig.DISABLE_MODDED_JOISTS.get() && order(found.planks()
+                        .getNamespace()) > 1)
+                    continue;
                 Block planks = BuiltInRegistries.BLOCK.get(found.planks());
                 JoistBlock block = new JoistBlock(BlockBehaviour.Properties.ofLegacyCopy(planks), planks);
                 WOODS.add(new JoistWood(found, block));

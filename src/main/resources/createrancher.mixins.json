@@ -12,6 +12,7 @@
     "FishingHookAccessor",
     "LavaFluidMixin",
     "MushroomCowAccessor",
+    "RuntimeDataGeneratorMixin",
     "StructureProcessorListAccessor"
   ],
   "client": [

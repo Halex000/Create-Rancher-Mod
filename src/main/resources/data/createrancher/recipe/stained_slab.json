@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "createrancher:feature",
+      "feature": "stained_wood"
+    }
+  ],
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "group": "wooden_slab",

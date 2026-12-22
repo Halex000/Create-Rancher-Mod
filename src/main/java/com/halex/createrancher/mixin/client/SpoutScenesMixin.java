@@ -1,5 +1,6 @@
 package com.halex.createrancher.mixin.client;
 
+import com.halex.createrancher.feature.Feature;
 import javax.annotation.ParametersAreNonnullByDefault;
 
 import org.spongepowered.asm.mixin.Mixin;
@@ -38,7 +39,7 @@ public abstract class SpoutScenesMixin {
             + "Lnet/createmod/ponder/api/element/InputElementBuilder;"))
     private static InputElementBuilder createrancher$rightClickTheBucket(InputElementBuilder input, ScreenElement icon,
                                                                        Operation<InputElementBuilder> original) {
-        return input.rightClick();
+        return Feature.SPOUT_TWEAKS.enabled() ? input.rightClick() : original.call(input, icon);
     }
 
     // Swaps in the mod's text
@@ -47,6 +48,8 @@ public abstract class SpoutScenesMixin {
     private static TextElementBuilder createrancher$bucketsWork(TextElementBuilder text, String english,
                                                               Operation<TextElementBuilder> original) {
         TextElementBuilder built = original.call(text, english);
+        if (!Feature.SPOUT_TWEAKS.enabled())
+            return built;
         if (CANT_ACCESS.equals(english))
             return built.sharedText(CreateRancher.asResource(SPOUT_BUCKETS));
         if (INSTEAD_PIPES.equals(english))

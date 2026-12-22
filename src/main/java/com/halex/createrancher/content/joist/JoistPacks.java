@@ -1,5 +1,7 @@
 package com.halex.createrancher.content.joist;
 
+import com.halex.createrancher.feature.FeatureRegistry;
+import com.halex.createrancher.feature.Feature;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -309,9 +311,16 @@ public final class JoistPacks {
             files.put("data/" + ns + "/loot_table/blocks/" + id + ".json", lootTable(wood.id()));
             Item log = BuiltInRegistries.ITEM.get(wood.strippedLog());
             Item planks = BuiltInRegistries.ITEM.get(wood.planks());
-            if (log != Items.AIR && planks != Items.AIR)
-                files.put("data/" + ns + "/recipe/" + id + ".json", recipe(wood.id(), BuiltInRegistries.ITEM.getKey(log),
-                        BuiltInRegistries.ITEM.getKey(planks)));
+            if (log != Items.AIR && planks != Items.AIR) {
+                JsonObject recipe = recipe(wood.id(), BuiltInRegistries.ITEM.getKey(log), BuiltInRegistries.ITEM.getKey(
+                        planks));
+                JsonArray conditions = new JsonArray();
+                conditions.add(FeatureRegistry.condition(Feature.JOISTS));
+                if (id.equals("stained_joist"))
+                    conditions.add(FeatureRegistry.condition(Feature.STAINED_WOOD));
+                recipe.add("neoforge:conditions", conditions);
+                files.put("data/" + ns + "/recipe/" + id + ".json", recipe);
+            }
         }
         files.put("data/minecraft/tags/block/mineable/axe.json", tag(all));
         files.put("data/" + ns + "/tags/block/joists.json", tag(all));
