@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "createrancher:feature",
+      "feature": "dirt_recipes"
+    }
+  ],
+  "type": "create:haunting",
+  "ingredients": [
+    {
+      "type": "neoforge:difference",
+      "base": {
+        "tag": "minecraft:dirt"
+      },
+      "subtracted": {
+        "item": "minecraft:grass_block"
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:soul_soil"
+    }
+  ]
+}
